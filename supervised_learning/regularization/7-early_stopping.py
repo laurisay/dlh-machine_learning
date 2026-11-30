@@ -15,7 +15,7 @@ def early_stopping(cost, opt_cost, threshold, patience, count):
     Returns:
         tuple: (should_stop (bool), updated_count (int)).
     """
-    if cost < opt_cost + threshold:
+    if opt_cost - cost >= threshold:
         count = 0
     else:
         count += 1
